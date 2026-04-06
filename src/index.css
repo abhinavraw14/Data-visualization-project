@@ -1,0 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen bg-slate-950 text-slate-100 antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(45, 212, 191, 0.18), transparent 28%),
+      radial-gradient(circle at top right, rgba(47, 99, 245, 0.18), transparent 32%),
+      linear-gradient(180deg, #020617 0%, #0f172a 55%, #020617 100%);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.28);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply border border-white/10 bg-white/10 backdrop-blur-xl;
+  }
+
+  .section-shell {
+    @apply rounded-3xl border border-white/10 bg-slate-900/60 shadow-glow;
+  }
+
+  .field-shell {
+    @apply rounded-2xl border border-white/10 bg-slate-950/70 text-sm text-slate-100 outline-none transition duration-200 placeholder:text-slate-500 focus:border-brand-400/70 focus:ring-2 focus:ring-brand-400/20;
+  }
+}
